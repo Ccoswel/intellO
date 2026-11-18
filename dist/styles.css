@@ -28,3 +28,14 @@ select option::checkmark{content:'✓';font:11px var(--font);order:2;margin-inli
 .avatar,.header-avatar{overflow:hidden}.avatar-image{display:block;width:100%;height:100%;object-fit:cover;border-radius:inherit}.header-avatar{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%}.profile-button{padding:0}.profile-avatar-button{padding:0;border-radius:50%;display:inline-flex;flex-shrink:0}.profile-avatar-button:hover{opacity:.8}.avatar-settings{margin:16px 0 0}.avatar-links{display:flex;align-items:center;gap:18px}.text-link{padding:0;font-size:11px;color:#555}.text-link:hover{color:#111}.text-link.muted{color:#aaa}.avatar-settings>small{display:block;color:#aaa;font-size:10px;line-height:1.9;margin-top:8px}.avatar-editor{display:flex;align-items:center;gap:16px;margin-top:16px}.avatar-editor>span{font-size:11px;color:#888;margin-right:auto}.avatar-editor .button{padding:8px 13px;font-size:11px}
 
 button[data-action="publish"],#publish-form button[type="submit"]{border-radius:999px}
+
+/* Feedback colors appear only during interaction. */
+.post-footer button:is([data-comment],[data-tip],[data-share]){position:relative;isolation:isolate;transition:color .16s ease}
+.post-footer [data-comment]{--action-color:#1d9bf0;--action-bg:#e8f5fe}
+.post-footer [data-tip]{--action-color:#c78b10;--action-bg:#fff6dc}
+.post-footer [data-share]{--action-color:#00a36c;--action-bg:#e5f5ee}
+.post-footer button:is([data-comment],[data-tip],[data-share])::before{content:'';position:absolute;left:-7px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:var(--action-bg);opacity:0;z-index:-1;pointer-events:none;transition:opacity .16s ease}
+.post-footer [data-tip] .tip-icon{border-color:currentColor}
+.post-footer button:is([data-comment],[data-tip],[data-share]):focus-visible{color:var(--action-color)}
+.post-footer button:is([data-comment],[data-tip],[data-share]):focus-visible::before{opacity:1}
+@media(hover:hover){.post-footer button:is([data-comment],[data-tip],[data-share]):hover{color:var(--action-color)}.post-footer button:is([data-comment],[data-tip],[data-share]):hover::before{opacity:1}}

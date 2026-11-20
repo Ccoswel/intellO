@@ -192,3 +192,6 @@ IDENTITY_HASH_SECRET="至少32字符的长期随机密钥"
 ## 已部署到阿里云
 
 2026-11-19 已部署并完成真实短信、公网网站与后台验收。站点为 https://ccoswel.top，后台为 https://ccoswel.top/admin。交接记录见 `deploy/DEPLOYED-ccoswel.top.md`，包含服务、数据库、备份与证书维护位置，不含任何真实密钥或密码。本地预览与正式站点分别使用各自的数据库和管理员凭证。
+
+
+2026-11-20：目标域名 `intello.cc` 已绑定服务器，尚待备案与 HTTPS 配置。当前访问仍使用 https://ccoswel.top；切换准备状态见 `deploy/DEPLOYED-intello.cc.md`。

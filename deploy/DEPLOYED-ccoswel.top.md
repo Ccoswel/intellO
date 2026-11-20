@@ -5,7 +5,7 @@
 - 网站：https://ccoswel.top
 - 后台：https://ccoswel.top/admin
 - www.ccoswel.top 跳转主站。
-- ICP：浙ICP备2026010968号-1，已在页脚链接工信部备案查询。
+- ICP：原展示浙ICP备2026010968号-1；2026-11-20 按要求移除页脚备案展示。
 - 阿里云轻量服务器：杭州，Debian 12，114.215.179.33。
 - 运行方式：Node.js 24 + SQLite + Nginx + systemd。应用只监听 127.0.0.1:3000。
 - 程序：`/opt/intello`。

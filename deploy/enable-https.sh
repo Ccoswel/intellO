@@ -2,7 +2,7 @@
 set -euo pipefail
 [[ $EUID -eq 0 ]] || { echo '请用 root 运行'; exit 1; }
 cd /opt/intello
-[[ -s /etc/letsencrypt/live/ccoswel.top/fullchain.pem && -s /etc/letsencrypt/live/ccoswel.top/privkey.pem ]] || { echo '请先申请 ccoswel.top 的 HTTPS 证书'; exit 1; }
+[[ -s /etc/letsencrypt/live/intello.cc/fullchain.pem && -s /etc/letsencrypt/live/intello.cc/privkey.pem ]] || { echo '请先申请 intello.cc 的 HTTPS 证书'; exit 1; }
 systemctl restart intello
 ready=false
 for attempt in $(seq 1 20); do
@@ -17,4 +17,4 @@ install -m 644 deploy/nginx-https.conf /etc/nginx/sites-available/intello
 if ! nginx -t; then cp "$previous_config" /etc/nginx/sites-available/intello; exit 1; fi
 systemctl reload nginx
 systemctl enable --now intello-backup.timer
-echo 'intellO 已启动：https://ccoswel.top，管理后台：https://ccoswel.top/admin'
+echo 'intellO 已启动：https://intello.cc，管理后台：https://intello.cc/admin'

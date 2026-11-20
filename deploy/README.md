@@ -1,8 +1,8 @@
 # intellO 阿里云部署说明
 
-适用当前服务器：杭州地域、Debian 12、2 核 2 GB，公网 IP `114.215.179.33`；域名 `ccoswel.top`，已完成备案。
+适用当前服务器：杭州地域、Debian 12、2 核 2 GB，公网 IP `114.215.179.33`；目标域名 `intello.cc`，尚未备案。旧域名 `ccoswel.top` 在新域名备案及 HTTPS 配置完成前继续提供服务。
 
-此部署包使用独立 Node.js 服务和 SQLite 数据库。论坛、短信注册、评论及 `/admin` 与现有版本复用同一套业务逻辑。无需 npm install、前端编译、Cloudflare 账号或 D1 云数据库。主站为 `ccoswel.top`，`www.ccoswel.top` 自动跳转至主站。
+此部署包使用独立 Node.js 服务和 SQLite 数据库。论坛、短信注册、评论及 `/admin` 与现有版本复用同一套业务逻辑。无需 npm install、前端编译、Cloudflare 账号或 D1 云数据库。正式切换后的主站为 `intello.cc`，`www.intello.cc` 自动跳转至主站。目前仅完成新域名 HTTP 绑定，公网被阿里云备案系统拦截；请勿提前修改生产 `PUBLIC_ORIGIN` 或启用尚无证书的 HTTPS 配置。
 
 ## 1. 域名解析与端口
 
@@ -41,7 +41,7 @@ ALIYUN_ACCESS_KEY_SECRET=你的AccessKeySecret
 其他默认配置已设置：
 
 ```text
-PUBLIC_ORIGIN=https://ccoswel.top
+PUBLIC_ORIGIN=https://intello.cc
 IDENTITY_MODE=sms
 SMS_PROVIDER=aliyun-pnvs
 ALIYUN_PNVS_SIGN_NAME=恒创联众
@@ -71,13 +71,13 @@ runuser -u intello -- /usr/local/bin/intello-node --env-file=/etc/intello/intell
 
 ## 5. 申请证书并启动
 
-确认域名已解析到该服务器、80 端口已开放，再执行：
+确认新域名备案及阿里云接入已通过、域名已解析到该服务器、80 端口已开放，再执行：
 
 ```bash
-certbot certonly --webroot -w /var/www/intello-acme -d ccoswel.top -d www.ccoswel.top
+certbot certonly --webroot -w /var/www/intello-acme -d intello.cc -d www.intello.cc
 ```
 
-根据提示填写证书客户端要求的信息、同意证书服务条款。Let’s Encrypt 已停止发送到期提醒邮件，本部署依靠服务器定时任务自动续期。申请成功后执行：
+根据提示填写证书客户端要求的信息、同意证书服务条款。Let’s Encrypt 已停止发送到期提醒邮件，本部署依靠服务器定时任务自动续期。申请成功后，将 `/etc/intello/intello.env` 中 `PUBLIC_ORIGIN` 改为 `https://intello.cc`。如仍启用临时的 `intello-domain-transition` 配置，应先禁用该站点链接以避免新域名重复匹配。然后执行：
 
 ```bash
 cd /opt/intello
@@ -86,8 +86,8 @@ bash deploy/enable-https.sh
 
 正常后访问：
 
-- 网站：https://ccoswel.top
-- 管理后台：https://ccoswel.top/admin
+- 网站：https://intello.cc
+- 管理后台：https://intello.cc/admin
 
 用你自己的手机号完成短信注册，再使用正式管理员账号审核一篇帖子，以验证短信服务、登录和内容管理。服务商返回受理不等于实际送达，需要完成这次真实联调。
 

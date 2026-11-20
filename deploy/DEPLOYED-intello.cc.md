@@ -11,3 +11,5 @@
 - 仓库中的 nginx-http.conf、nginx-https.conf、intello.env.example、enable-https.sh 已使用目标域名 intello.cc；它们是正式切换准备配置，尚未覆盖当前可用站点。
 
 备案通过后，申请 intello.cc 与 www.intello.cc 的 HTTPS 证书，将生产 PUBLIC_ORIGIN 改为 https://intello.cc，再启用新域名 HTTPS 代理和旧域名跳转。按新备案信息更新展示。证书自动续期仍使用现有 certbot.timer。
+
+2026-11-20 补充检查：公网 DNS 查询中 intello.cc 的 A 记录为空，www.intello.cc 返回 NXDOMAIN；域名解析待恢复。服务器 IP 的 HTTP 默认站点已改为代理现有 intellO 应用，不再显示 Nginx 欢迎页。IP 入口仅用于查看已部署内容，正式账号操作仍使用 https://ccoswel.top。对应模板为 nginx-review-ip.conf，安装在 /etc/nginx/sites-available/default。

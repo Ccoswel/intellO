@@ -1,0 +1,22 @@
+[Unit]
+Description=intellO community
+After=network-online.target
+Wants=network-online.target
+[Service]
+Type=simple
+User=intello
+Group=intello
+WorkingDirectory=/opt/intello
+EnvironmentFile=/etc/intello/intello.env
+ExecStart=/usr/local/bin/intello-node /opt/intello/server/node-server.mjs
+Restart=on-failure
+RestartSec=3
+TimeoutStopSec=20
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/intello
+UMask=0077
+[Install]
+WantedBy=multi-user.target

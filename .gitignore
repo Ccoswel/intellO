@@ -30,6 +30,9 @@ yarn-error.log*
 .env*
 .dev.vars*
 *.pem
+*.key
+*.p12
+*.pfx
 
 # Checkout-local tool state
 /.wrangler/
@@ -43,3 +46,12 @@ yarn-error.log*
 
 # OS metadata
 .DS_Store
+
+# Standalone server databases and backups
+/data/
+/backups/
+*.sqlite
+*.sqlite3
+*.db
+*.sqlite-wal
+*.sqlite-shm

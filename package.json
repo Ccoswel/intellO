@@ -12,7 +12,12 @@
     "start": "node --import ./scripts/sites-env.mjs ./node_modules/wrangler/bin/wrangler.js dev --config dist/server/wrangler.json --local --persist-to .wrangler/state --ip 127.0.0.1 --inspector-port 0",
     "lint": "eslint . --ignore-pattern dist --ignore-pattern .next",
     "db:generate": "drizzle-kit generate",
-    "test": "node tests/accounts.mjs"
+    "test": "node tests/accounts.mjs && node tests/management.mjs && node tests/registration.mjs && node tests/sms-worker.mjs",
+    "admin:local": "node scripts/local-admin.mjs",
+    "sms:configure": "node scripts/configure-pnvs.mjs",
+    "start:server": "node server/node-server.mjs",
+    "test:server": "node scripts/test-server.mjs",
+    "package:server": "node scripts/package-server.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.7.0",

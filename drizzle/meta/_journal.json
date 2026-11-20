@@ -8,6 +8,41 @@
       "when": 1795020834164,
       "tag": "0000_salty_kate_bishop",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "6",
+      "when": 1795022633125,
+      "tag": "0001_fluffy_wendell_rand",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "6",
+      "when": 1795093764113,
+      "tag": "0002_wandering_scorpion",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "6",
+      "when": 1795093871629,
+      "tag": "0003_preserve_comment_replies",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "6",
+      "when": 1795094633086,
+      "tag": "0004_brainy_mauler",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "6",
+      "when": 1795096249881,
+      "tag": "0005_supreme_oracle",
+      "breakpoints": true
     }
   ]
 }

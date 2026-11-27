@@ -2,6 +2,8 @@
 
 部署日期：2026-11-19（北京时间）。
 
+2026-11-27 更新：正式网站已切换到 https://intello.cc，旧域名跳转新站；当前配置与备案信息以 `DEPLOYED-intello.cc.md` 为准。下方保留原始上线记录。
+
 - 网站：https://ccoswel.top
 - 后台：https://ccoswel.top/admin
 - www.ccoswel.top 跳转主站。

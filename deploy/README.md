@@ -1,8 +1,8 @@
 # intellO 阿里云部署说明
 
-适用当前服务器：杭州地域、Debian 12、2 核 2 GB，公网 IP `114.215.179.33`；目标域名 `intello.cc`，尚未备案。旧域名 `ccoswel.top` 在新域名备案及 HTTPS 配置完成前继续提供服务。
+适用当前服务器：杭州地域、Debian 12、2 核 2 GB，公网 IP `114.215.179.33`；正式域名 `intello.cc`，2026-11-27 已完成备案及 HTTPS 切换，备案号为浙ICP备2026105249号-1。
 
-此部署包使用独立 Node.js 服务和 SQLite 数据库。论坛、短信注册、评论及 `/admin` 与现有版本复用同一套业务逻辑。无需 npm install、前端编译、Cloudflare 账号或 D1 云数据库。正式切换后的主站为 `intello.cc`，`www.intello.cc` 自动跳转至主站。目前仅完成新域名 HTTP 绑定，公网被阿里云备案系统拦截；请勿提前修改生产 `PUBLIC_ORIGIN` 或启用尚无证书的 HTTPS 配置。
+此部署包使用独立 Node.js 服务和 SQLite 数据库。论坛、短信注册、评论及 `/admin` 与现有版本复用同一套业务逻辑。无需 npm install、前端编译、Cloudflare 账号或 D1 云数据库。正式切换后的主站为 `intello.cc`，`www.intello.cc` 自动跳转至主站。当前已启用 HTTPS，生产 `PUBLIC_ORIGIN` 为 `https://intello.cc`。旧域名及服务器 IP 跳转配置见 `nginx-legacy-redirect.conf` 和 `nginx-default-redirect.conf`。
 
 ## 1. 域名解析与端口
 
